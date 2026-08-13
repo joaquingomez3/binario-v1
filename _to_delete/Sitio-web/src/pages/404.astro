@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={`Página no encontrada — ${site.nombreCompleto}`} description="La página que buscás no existe.">
+  <section class="e404">
+    <div class="container">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h-display">Esta página <span class="text-grad">no existe</span></h1>
+      <p class="lead">
+        Puede que el enlace esté roto o que hayamos movido el contenido. Volvé al inicio o mirá
+        nuestros proyectos.
+      </p>
+      <div class="e404__cta">
+        <a class="btn btn--primary btn--lg" href="/">Ir al inicio</a>
+        <a class="btn btn--lg" href="/#proyectos">Ver proyectos</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .e404 {
+    display: grid;
+    place-items: center;
+    min-height: 78vh;
+    padding-top: 6rem;
+    text-align: center;
+  }
+
+  .e404 .lead {
+    margin-inline: auto;
+    margin-top: 1.3rem;
+  }
+
+  .e404 .eyebrow::before {
+    display: none;
+  }
+
+  .e404__cta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2.2rem;
+  }
+</style>

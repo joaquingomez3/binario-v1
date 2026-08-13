@@ -1,0 +1,142 @@
+---
+import { planes } from '../data/site';
+---
+
+<section class="section band" id="planes">
+  <div class="container">
+    <header class="sec-head sec-head--centro" data-reveal>
+      <p class="eyebrow">Cuánto sale</p>
+      <h2 class="h1">Precios claros, sin letra chica</h2>
+      <p class="lead">
+        Estos son los puntos de partida más comunes. El precio final depende de lo que necesites,
+        pero te lo damos cerrado y por escrito antes de arrancar: no se mueve después.
+      </p>
+    </header>
+
+    <ul class="planes">
+      {
+        planes.map((plan, i) => (
+          <li
+            class:list={['plan', 'card', { 'plan--destacado': plan.destacado }]}
+            data-reveal
+            style={`--reveal-delay:${i * 90}ms`}
+          >
+            {plan.nota && <span class="plan__nota">{plan.nota}</span>}
+            <h3 class="h3 plan__nombre">{plan.nombre}</h3>
+            <p class="plan__para">{plan.para}</p>
+
+            <p class="plan__precio">
+              <span class="plan__desde">desde</span>
+              <span class="precio">{plan.desde}</span>
+            </p>
+            <p class="plan__plazo">{plan.plazo}</p>
+
+            <ul class="tildes plan__incluye">
+              {plan.incluye.map((it) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+
+            <a
+              class:list={['btn', 'btn--block', plan.destacado ? 'btn--primary' : 'btn--linea']}
+              href={`/?plan=${encodeURIComponent(plan.nombre)}#contacto`}
+            >
+              Pedir presupuesto
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="planes__nota" data-reveal>
+      Todos los planes incluyen el diseño hecho para tu marca, un mes de soporte y la capacitación
+      para que puedas manejarlo vos. <strong>Se paga la mitad al empezar y la mitad al recibirlo.</strong>
+    </p>
+  </div>
+</section>
+
+<style>
+  .planes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.75rem 1.75rem;
+    height: 100%;
+  }
+
+  .plan--destacado {
+    border-color: var(--accent);
+    box-shadow: 0 24px 50px -24px rgba(200, 70, 31, 0.45);
+  }
+
+  .plan__nota {
+    position: absolute;
+    top: -0.85rem;
+    left: 1.75rem;
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .plan__para {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    min-height: 2.8em;
+  }
+
+  .plan__precio {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-top: 1.2rem;
+  }
+
+  .plan__desde {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .plan__precio .precio {
+    font-size: 2.1rem;
+  }
+
+  .plan__plazo {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .plan__incluye {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-bottom: 1.75rem;
+  }
+
+  .plan .btn {
+    margin-top: auto;
+  }
+
+  .planes__nota {
+    max-width: 60ch;
+    margin: 2.5rem auto 0;
+    text-align: center;
+    font-size: 0.97rem;
+    color: var(--text-muted);
+  }
+
+  .planes__nota strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

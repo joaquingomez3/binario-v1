@@ -1,0 +1,102 @@
+---
+import SistemaCard from './SistemaCard.astro';
+import { proyectos, categorias } from '../data/proyectos';
+---
+
+<section class="section" id="sistemas">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Sistemas listos para usar</p>
+      <h2 class="h1">Mirá lo que ya está funcionando en otros negocios</h2>
+      <p class="lead">
+        Cada uno de estos sistemas lo hicimos para un cliente real y hoy lo usa todos los días. Si
+        alguno se parece a lo que necesitás, lo adaptamos a tu negocio: con tu logo, tus productos y
+        tu forma de trabajar. Como la base ya está hecha, sale menos y lo tenés antes.
+      </p>
+    </header>
+
+    <div class="filtros" data-reveal role="group" aria-label="Filtrar por tipo de sistema">
+      <span class="filtros__label">Buscá por lo que necesitás:</span>
+      {
+        categorias.map((c) => (
+          <button
+            class:list={['filtro', { 'is-active': c === 'Todos' }]}
+            data-filtro={c}
+            aria-pressed={c === 'Todos' ? 'true' : 'false'}
+            type="button"
+          >
+            {c}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="sistemas-grid">
+      {proyectos.map((p, i) => <SistemaCard proyecto={p} delay={(i % 3) * 80} />)}
+    </div>
+
+    <p class="sistemas__nota" data-reveal>
+      ¿No ves lo que buscás? También hacemos sistemas desde cero para cualquier rubro.
+      <a class="link-u" href="#contacto">Contanos qué necesitás</a> y te decimos si podemos ayudarte.
+    </p>
+  </div>
+</section>
+
+<style>
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filtros__label {
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    margin-right: 0.35rem;
+  }
+
+  .filtro {
+    padding: 0.5em 1.15em;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 0.93rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.28s var(--ease);
+  }
+
+  .filtro:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .filtro.is-active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .sistemas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sistemas__nota {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .sistemas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

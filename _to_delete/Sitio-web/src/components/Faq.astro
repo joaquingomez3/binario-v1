@@ -1,0 +1,135 @@
+---
+import { faqs } from '../data/site';
+---
+
+<section class="section section--tight" id="faq">
+  <div class="container faq-grid">
+    <header data-reveal>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 class="h1">Lo que todos<br /><span class="text-grad">nos preguntan</span></h2>
+      <p class="lead faq-nota">
+        Si tu duda no está acá, escribinos: contestamos dentro de las 24 horas hábiles.
+      </p>
+    </header>
+
+    <ul class="faq">
+      {
+        faqs.map((f, i) => (
+          <li class="faq__item" data-faq data-reveal style={`--reveal-delay:${i * 55}ms`}>
+            <button class="faq__btn" data-faq-btn aria-expanded="false" type="button">
+              <span>{f.p}</span>
+              <span class="faq__icon" aria-hidden="true" />
+            </button>
+            <div class="faq__body" data-faq-body>
+              <p>{f.r}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .faq-nota {
+    margin-top: 1.15rem;
+  }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq__item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1.25rem 0;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    transition: color 0.3s var(--ease);
+  }
+
+  .faq__btn:hover {
+    color: var(--accent-2);
+  }
+
+  .faq__icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 1.4px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+  }
+
+  .faq__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .faq__item.is-open .faq__icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0;
+  }
+
+  .faq__item.is-open .faq__btn {
+    color: var(--accent-2);
+  }
+
+  .faq__body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s var(--ease);
+  }
+
+  .faq__body p {
+    padding-bottom: 1.3rem;
+    font-size: 0.93rem;
+    color: var(--text-soft);
+    line-height: 1.68;
+    max-width: 62ch;
+  }
+
+  @media (max-width: 880px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

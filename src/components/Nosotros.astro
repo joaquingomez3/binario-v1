@@ -1,0 +1,142 @@
+---
+import { equipo, site } from '../data/site';
+---
+
+<section class="section" id="nosotros">
+  <div class="container">
+    <div class="nos">
+      <header class="nos__intro" data-reveal>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2 class="h1">Somos dos, y con eso alcanza</h2>
+        <p class="lead">
+          No somos una agencia con vendedores, jefes de proyecto y una persona distinta cada vez que
+          llamás. Somos dos programadores que tomamos pocos trabajos a la vez para poder hacerlos
+          bien.
+        </p>
+        <p class="lead nos__extra">
+          Cuando nos escribís, te contesta uno de los dos. El mismo que después va a hacer tu
+          sistema y el mismo al que le vas a escribir dentro de un año si necesitás un cambio.
+        </p>
+
+        <div class="nos__cta">
+          <a class="btn btn--primary" href="#contacto">Charlemos sin compromiso</a>
+          <a
+            class="btn btn--linea"
+            href={`https://wa.me/${site.whatsapp}`}
+            target="_blank"
+            rel="noopener">WhatsApp</a
+          >
+        </div>
+      </header>
+
+      <ul class="nos__cards">
+        {
+          equipo.map((m, i) => (
+            <li class="miembro card" data-reveal style={`--reveal-delay:${i * 110}ms`}>
+              <div class="miembro__top">
+                <span class="miembro__avatar" aria-hidden="true">
+                  {m.iniciales}
+                </span>
+                <div>
+                  <h3 class="h3">{m.nombre}</h3>
+                  <p class="miembro__rol">{m.rol}</p>
+                </div>
+              </div>
+              <p class="miembro__bio">{m.bio}</p>
+              <p class="miembro__ocupa">
+                <span>Se ocupa de</span>
+                {m.ocupa}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .nos__extra {
+    margin-top: 1rem;
+  }
+
+  .nos__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .nos__cards {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .miembro {
+    padding: 1.75rem;
+  }
+
+  .miembro__top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .miembro__avatar {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--deep-soft);
+    color: var(--deep);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .miembro__rol {
+    margin-top: 0.1rem;
+    font-size: 0.93rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .miembro__bio {
+    margin-top: 1.15rem;
+    font-size: 0.99rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+  }
+
+  .miembro__ocupa {
+    margin-top: 1.3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .miembro__ocupa span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  @media (max-width: 940px) {
+    .nos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

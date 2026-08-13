@@ -1,0 +1,133 @@
+---
+import { servicios } from '../data/site';
+
+const iconos: Record<string, string> = {
+  code: 'M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5',
+  cart: 'M3 4h2l2.4 10.4a2 2 0 0 0 2 1.6h6.8a2 2 0 0 0 2-1.5L20 8H6.5M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
+  gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm8-3.2c0 .5 0 1-.1 1.4l2 1.6-2 3.4-2.4-1a8 8 0 0 1-2.4 1.4L14.7 21h-4l-.4-2.2a8 8 0 0 1-2.4-1.4l-2.4 1-2-3.4 2-1.6a8.6 8.6 0 0 1 0-2.8l-2-1.6 2-3.4 2.4 1a8 8 0 0 1 2.4-1.4L10.7 3h4l.4 2.2a8 8 0 0 1 2.4 1.4l2.4-1 2 3.4-2 1.6c.1.4.1.9.1 1.4Z',
+  phone: 'M7.5 2.5h9a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Zm2.5 15.5h4',
+};
+---
+
+<section class="section" id="servicios">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Qué hacemos</p>
+      <h2 class="h1">
+        Cuatro formas de trabajar juntos,<br class="hide-sm" />
+        <span class="text-grad">una sola forma de entregar</span>
+      </h2>
+      <p class="lead">
+        No hacemos de todo un poco. Nos enfocamos en cuatro tipos de proyecto que sabemos llevar de
+        la idea a producción sin sorpresas.
+      </p>
+    </header>
+
+    <ul class="serv-grid">
+      {
+        servicios.map((s, i) => (
+          <li class="serv card card--spot" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="serv__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d={iconos[s.icono]} />
+              </svg>
+            </span>
+            <h3 class="h3">{s.titulo}</h3>
+            <p class="serv__desc">{s.descripcion}</p>
+            <ul class="serv__lista">
+              {s.incluye.map((it) => (
+                <li>
+                  <span class="serv__check" aria-hidden="true">
+                    ✓
+                  </span>
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sec-head {
+    max-width: 760px;
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .sec-head .lead {
+    margin-top: 1.15rem;
+  }
+
+  .serv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .serv {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.6rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .serv:hover {
+    transform: translateY(-4px);
+  }
+
+  .serv__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--grad-soft);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+    margin-bottom: 1.15rem;
+  }
+
+  .serv__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .serv__desc {
+    margin-top: 0.6rem;
+    font-size: 0.93rem;
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  .serv__lista {
+    margin-top: 1.15rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.865rem;
+    color: var(--text-muted);
+  }
+
+  .serv__lista li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+  }
+
+  .serv__check {
+    color: var(--accent-2);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 640px) {
+    .hide-sm {
+      display: none;
+    }
+  }
+</style>

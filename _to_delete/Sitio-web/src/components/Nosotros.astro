@@ -1,0 +1,168 @@
+---
+import { equipo } from '../data/site';
+---
+
+<section class="section" id="nosotros">
+  <div class="container">
+    <div class="nos-grid">
+      <header class="nos-intro" data-reveal>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2 class="h1">Dos programadores,<br /><span class="text-grad">cero intermediarios</span></h2>
+        <p class="lead">
+          Trabajamos juntos desde hace años y decidimos armar nuestro propio estudio para hacer las
+          cosas como creemos que hay que hacerlas: pocos proyectos a la vez, atención directa y
+          código que se puede mantener dentro de dos años.
+        </p>
+        <p class="lead nos-intro__extra">
+          Cuando nos escribís, te responde uno de los dos. La persona que te explica el proyecto es
+          la misma que lo programa.
+        </p>
+        <ul class="nos-valores">
+          <li><strong>Precio cerrado.</strong> Sabés cuánto sale antes de empezar.</li>
+          <li><strong>Plazos que se cumplen.</strong> Y si algo se demora, te enterás primero.</li>
+          <li><strong>Sin ataduras.</strong> Repositorio, dominio y hosting a tu nombre.</li>
+        </ul>
+      </header>
+
+      <ul class="nos-cards">
+        {
+          equipo.map((m, i) => (
+            <li class="miembro card card--spot" data-reveal style={`--reveal-delay:${i * 110}ms`}>
+              <div class="miembro__top">
+                <span class="miembro__avatar" aria-hidden="true">
+                  {m.iniciales}
+                </span>
+                <div>
+                  <h3 class="h3">{m.nombre}</h3>
+                  <p class="miembro__rol">{m.rol}</p>
+                </div>
+              </div>
+              <p class="miembro__bio">{m.bio}</p>
+              <ul class="chip-row miembro__foco">
+                {m.foco.map((f) => (
+                  <li class="chip">{f}</li>
+                ))}
+              </ul>
+              <div class="miembro__links">
+                {m.links.map((l) => (
+                  <a class="link-u" href={l.url} target="_blank" rel="noopener">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .nos-intro__extra {
+    margin-top: 1rem;
+    color: var(--text-muted);
+  }
+
+  .nos-valores {
+    margin-top: 1.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.93rem;
+    color: var(--text-soft);
+  }
+
+  .nos-valores li {
+    position: relative;
+    padding-left: 1.65rem;
+  }
+
+  .nos-valores li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--grad);
+  }
+
+  .nos-valores strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .nos-cards {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .miembro {
+    padding: 1.6rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .miembro__top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .miembro__avatar {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: var(--grad);
+    color: var(--accent-ink);
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .miembro__rol {
+    margin-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.735rem;
+    color: var(--accent-2);
+    letter-spacing: 0.01em;
+  }
+
+  .miembro__bio {
+    margin-top: 1.1rem;
+    font-size: 0.93rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+  }
+
+  .miembro__foco {
+    margin-top: 1.15rem;
+  }
+
+  .miembro__links {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.35rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 940px) {
+    .nos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

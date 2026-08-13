@@ -1,0 +1,100 @@
+---
+import { testimonios } from '../data/site';
+---
+
+<section class="section" id="testimonios">
+  <div class="container">
+    <header class="sec-head sec-head--centro" data-reveal>
+      <p class="eyebrow">Lo que dicen nuestros clientes</p>
+      <h2 class="h1">Gente que estaba igual que vos</h2>
+      <p class="lead">
+        Ninguno sabía de programación cuando nos escribió por primera vez.
+      </p>
+    </header>
+
+    <ul class="testi-grid">
+      {
+        testimonios.map((t, i) => (
+          <li class="testi card" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+            <span class="testi__comillas" aria-hidden="true">
+              “
+            </span>
+            <blockquote class="testi__texto">{t.texto}</blockquote>
+            <footer class="testi__pie">
+              <span class="testi__avatar" aria-hidden="true">
+                {t.iniciales}
+              </span>
+              <span>
+                <strong>{t.nombre}</strong>
+                <em>{t.negocio}</em>
+              </span>
+            </footer>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi {
+    display: flex;
+    flex-direction: column;
+    padding: 1.9rem 1.75rem 1.6rem;
+  }
+
+  .testi__comillas {
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    line-height: 0.6;
+    color: var(--accent);
+    opacity: 0.35;
+    margin-bottom: 0.8rem;
+  }
+
+  .testi__texto {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.68;
+    color: var(--text-soft);
+  }
+
+  .testi__pie {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .testi__avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .testi__pie strong {
+    display: block;
+    font-weight: 600;
+    font-size: 0.97rem;
+  }
+
+  .testi__pie em {
+    font-style: normal;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+</style>

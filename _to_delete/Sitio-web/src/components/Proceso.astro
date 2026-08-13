@@ -1,0 +1,107 @@
+---
+import { proceso } from '../data/site';
+---
+
+<section class="section" id="proceso">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2 class="h1">De la charla inicial <span class="text-grad">al sitio publicado</span></h2>
+      <p class="lead">
+        Cuatro pasos, sin vueltas. Nuestro objetivo es que en todo momento sepas en qué punto está
+        tu proyecto y cuánto falta.
+      </p>
+    </header>
+
+    <ol class="proc">
+      {
+        proceso.map((p, i) => (
+          <li class="proc__item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="proc__num">{p.paso}</span>
+            <div class="proc__body">
+              <h3 class="h3">{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proc {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+    counter-reset: paso;
+  }
+
+  .proc__item {
+    position: relative;
+    padding: 1.7rem 1.4rem 1.6rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+
+  .proc__item:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-4px);
+  }
+
+  /* Línea que conecta los pasos */
+  .proc__item::after {
+    content: '';
+    position: absolute;
+    top: 2.55rem;
+    right: -1.15rem;
+    width: 1.15rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-strong), transparent);
+  }
+
+  .proc__item:last-child::after {
+    display: none;
+  }
+
+  .proc__num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-ink);
+    background: var(--grad);
+    padding: 0.32em 0.7em;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .proc__body h3 {
+    margin-top: 1.1rem;
+  }
+
+  .proc__body p {
+    margin-top: 0.62rem;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.63;
+  }
+
+  @media (max-width: 900px) {
+    .proc {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .proc__item::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .proc {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

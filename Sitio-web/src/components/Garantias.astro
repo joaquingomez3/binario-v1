@@ -1,0 +1,80 @@
+---
+import { garantias } from '../data/site';
+
+const iconos: Record<string, string> = {
+  candado: 'M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10Z',
+  pincel: 'M4 20s1-4 4-4 3 2 5 2 4-3 4-3M14.5 3.5l6 6-9 9-6-6 9-9Z',
+  escudo: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3ZM9 12l2 2 4-4',
+  llave: 'M15.5 8.5a4 4 0 1 1-3.9 5H10l-1.5 1.5L7 14l-1.5 1.5L4 14l4.6-4.6a4 4 0 0 1 6.9-.9ZM16.6 7.4h.01',
+};
+---
+
+<section class="section band band--deep" id="garantias">
+  <div class="container">
+    <header class="sec-head sec-head--centro" data-reveal>
+      <p class="eyebrow">Nuestro compromiso</p>
+      <h2 class="h1">Contratar no debería dar miedo</h2>
+      <p class="lead">
+        Sabemos que ya te pasó, o le pasó a un conocido: pagar por algo que no se entregó, que llegó
+        tarde o que quedó a nombre de otro. Por eso estas cuatro cosas están por escrito en cada
+        presupuesto que mandamos.
+      </p>
+    </header>
+
+    <ul class="gar-grid">
+      {
+        garantias.map((g, i) => (
+          <li class="gar" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="gar__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d={iconos[g.icono]} />
+              </svg>
+            </span>
+            <h3 class="h3 gar__titulo">{g.titulo}</h3>
+            <p class="gar__texto">{g.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .gar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  .gar {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .gar__icono {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f0c9a0;
+    margin-bottom: 1.1rem;
+  }
+
+  .gar__icono svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .gar__titulo {
+    color: #fff;
+  }
+
+  .gar__texto {
+    margin-top: 0.65rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #c3d2da;
+  }
+</style>

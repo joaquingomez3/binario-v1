@@ -1,0 +1,331 @@
+---
+/* Portada dibujada con código (SVG): una maqueta de pantalla según el tipo de
+   sistema. No usa imágenes, así que carga al instante.
+   👉 Cuando tengas capturas reales, reemplazá este componente por una <img>
+      (está explicado en CONTENIDO.md). */
+
+interface Props {
+  tipo: 'dashboard' | 'kanban' | 'tienda' | 'mapa' | 'agenda' | 'cursos';
+  colores: [string, string];
+  id: string;
+  alt: string;
+}
+
+const { tipo, colores, id, alt } = Astro.props;
+const [c1, c2] = colores;
+const gid = `g-${id}`;
+
+// Grises claros de la interfaz
+const linea = '#dfd7cd';
+const suave = '#f1ece5';
+const medio = '#cfc6bb';
+---
+
+<div class="mock" role="img" aria-label={alt}>
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id={gid} x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color={c1} stop-opacity="0.55"></stop>
+        <stop offset="1" stop-color={c2} stop-opacity="0.75"></stop>
+      </linearGradient>
+    </defs>
+
+    <rect width="800" height="500" fill="#f7efe5"></rect>
+    <rect width="800" height="500" fill={`url(#${gid})`}></rect>
+
+    <!-- ventana -->
+    <g>
+      <rect x="72" y="70" width="656" height="396" rx="18" fill="#ffffff"></rect>
+      <rect
+        x="72"
+        y="70"
+        width="656"
+        height="396"
+        rx="18"
+        fill="none"
+        stroke="rgba(30,26,23,0.10)"></rect>
+      <path d="M72 106 h656" stroke={linea}></path>
+      <circle cx="98" cy="88" r="5" fill="#ecc0b2"></circle>
+      <circle cx="116" cy="88" r="5" fill="#efd9ab"></circle>
+      <circle cx="134" cy="88" r="5" fill="#b9dcc7"></circle>
+      <rect x="320" y="81" width="160" height="14" rx="7" fill={suave}></rect>
+
+      {
+        tipo === 'dashboard' && (
+          <g>
+            <rect x="94" y="128" width="118" height="316" rx="12" fill={suave} />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <rect
+                x="110"
+                y={150 + i * 30}
+                width={i === 0 ? 82 : 62}
+                height="10"
+                rx="5"
+                fill={i === 0 ? c2 : medio}
+                opacity={i === 0 ? 0.9 : 0.75}
+              />
+            ))}
+            {[0, 1, 2].map((i) => (
+              <g>
+                <rect x={232 + i * 162} y="128" width="142" height="84" rx="12" fill={suave} />
+                <rect x={250 + i * 162} y="148" width="54" height="8" rx="4" fill={medio} />
+                <rect
+                  x={250 + i * 162}
+                  y="168"
+                  width="76"
+                  height="20"
+                  rx="6"
+                  fill={i === 1 ? c2 : c1}
+                  opacity="0.85"
+                />
+              </g>
+            ))}
+            <rect x="232" y="230" width="304" height="214" rx="12" fill={suave} />
+            {[62, 104, 84, 128, 96, 146, 116].map((h, i) => (
+              <rect
+                x={256 + i * 38}
+                y={420 - h}
+                width="20"
+                height={h}
+                rx="6"
+                fill={i % 2 ? c2 : c1}
+                opacity={0.55 + i * 0.06}
+              />
+            ))}
+            <rect x="556" y="230" width="156" height="214" rx="12" fill={suave} />
+            <circle cx="634" cy="308" r="44" fill="none" stroke={medio} stroke-width="14" />
+            <circle
+              cx="634"
+              cy="308"
+              r="44"
+              fill="none"
+              stroke={c2}
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-dasharray="205 277"
+              transform="rotate(-90 634 308)"
+            />
+            {[0, 1, 2].map((i) => (
+              <rect x="578" y={378 + i * 20} width={108 - i * 24} height="8" rx="4" fill={medio} />
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'kanban' && (
+          <g>
+            {[0, 1, 2].map((col) => (
+              <g>
+                <rect x={100 + col * 208} y="128" width="192" height="316" rx="14" fill={suave} />
+                <rect
+                  x={118 + col * 208}
+                  y="148"
+                  width="72"
+                  height="10"
+                  rx="5"
+                  fill={col === 1 ? c2 : c1}
+                  opacity="0.9"
+                />
+                {[0, 1, 2].slice(0, 3 - col).map((row) => (
+                  <g>
+                    <rect
+                      x={116 + col * 208}
+                      y={178 + row * 88}
+                      width="160"
+                      height="72"
+                      rx="10"
+                      fill="#ffffff"
+                      stroke={linea}
+                    />
+                    <rect x={132 + col * 208} y={196 + row * 88} width="110" height="8" rx="4" fill={medio} />
+                    <rect x={132 + col * 208} y={212 + row * 88} width="72" height="7" rx="3.5" fill={linea} />
+                    <rect
+                      x={132 + col * 208}
+                      y={230 + row * 88}
+                      width="44"
+                      height="12"
+                      rx="6"
+                      fill={row % 2 ? c1 : c2}
+                      opacity="0.8"
+                    />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'tienda' && (
+          <g>
+            <rect x="94" y="128" width="612" height="46" rx="12" fill={suave} />
+            <rect x="114" y="144" width="86" height="14" rx="7" fill={c2} opacity="0.9" />
+            <rect x="232" y="147" width="52" height="8" rx="4" fill={medio} />
+            <rect x="300" y="147" width="52" height="8" rx="4" fill={medio} />
+            <rect x="626" y="142" width="60" height="18" rx="9" fill={c1} opacity="0.9" />
+            {[0, 1, 2, 3, 4, 5].map((i) => {
+              const x = 94 + (i % 3) * 206;
+              const y = 192 + Math.floor(i / 3) * 130;
+              return (
+                <g>
+                  <rect x={x} y={y} width="190" height="116" rx="12" fill="#ffffff" stroke={linea} />
+                  <rect
+                    x={x + 14}
+                    y={y + 14}
+                    width="70"
+                    height="70"
+                    rx="10"
+                    fill={i % 2 ? c1 : c2}
+                    opacity="0.42"
+                  />
+                  <rect x={x + 98} y={y + 22} width="70" height="9" rx="4.5" fill={medio} />
+                  <rect x={x + 98} y={y + 40} width="44" height="7" rx="3.5" fill={linea} />
+                  <rect x={x + 98} y={y + 60} width="56" height="18" rx="9" fill={c2} opacity="0.85" />
+                  <rect x={x + 14} y={y + 94} width="162" height="8" rx="4" fill={suave} />
+                </g>
+              );
+            })}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'mapa' && (
+          <g>
+            <rect x="94" y="128" width="416" height="316" rx="14" fill={suave} />
+            <path
+              d="M124 400 C 194 380, 204 300, 272 288 S 384 300, 404 232 S 452 180, 484 168"
+              fill="none"
+              stroke={c2}
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="10 9"
+            />
+            <path
+              d="M134 176 C 212 200, 252 246, 332 244 S 428 340, 486 404"
+              fill="none"
+              stroke={medio}
+              stroke-width="3"
+            />
+            {[
+              [124, 400],
+              [272, 288],
+              [404, 232],
+              [484, 168],
+            ].map(([cx, cy], i) => (
+              <g>
+                <circle cx={cx} cy={cy} r="14" fill={i === 3 ? c1 : c2} opacity="0.22" />
+                <circle cx={cx} cy={cy} r="6.5" fill={i === 3 ? c1 : c2} />
+              </g>
+            ))}
+            <rect x="530" y="128" width="176" height="316" rx="14" fill={suave} />
+            {[0, 1, 2, 3].map((i) => (
+              <g>
+                <rect x="548" y={150 + i * 76} width="140" height="60" rx="10" fill="#ffffff" stroke={linea} />
+                <circle cx="570" cy={174 + i * 76} r="9" fill={i === 0 ? c2 : linea} />
+                <rect x="588" y={168 + i * 76} width="80" height="8" rx="4" fill={medio} />
+                <rect x="588" y={184 + i * 76} width="50" height="7" rx="3.5" fill={linea} />
+              </g>
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'agenda' && (
+          <g>
+            <rect x="94" y="128" width="612" height="316" rx="14" fill={suave} />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect
+                x={118 + i * 98}
+                y="150"
+                width="58"
+                height="10"
+                rx="5"
+                fill={i === 2 ? c2 : medio}
+                opacity={i === 2 ? 0.95 : 0.8}
+              />
+            ))}
+            <path d="M112 178 h578" stroke={linea}></path>
+            {[
+              [0, 0, 2, c1],
+              [1, 1, 1, c2],
+              [2, 0, 3, c2],
+              [3, 2, 2, c1],
+              [4, 1, 2, c1],
+              [5, 3, 1, c2],
+              [1, 3, 2, c1],
+              [4, 4, 1, c2],
+            ].map(([col, row, span, color]) => (
+              <rect
+                x={116 + Number(col) * 98}
+                y={194 + Number(row) * 60}
+                width="80"
+                height={Number(span) * 25}
+                rx="8"
+                fill={String(color)}
+                opacity="0.62"
+              />
+            ))}
+            {[0, 1, 2, 3].map((i) => (
+              <path d={`M112 ${194 + i * 60 + 50} h578`} stroke={linea} opacity="0.7" />
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'cursos' && (
+          <g>
+            <rect x="94" y="128" width="384" height="212" rx="14" fill={suave} />
+            <circle cx="286" cy="234" r="34" fill={c2} opacity="0.9" />
+            <path d="M276 220 L304 234 L276 248 Z" fill="#ffffff" />
+            <rect x="114" y="314" width="344" height="7" rx="3.5" fill={linea} />
+            <rect x="114" y="314" width="210" height="7" rx="3.5" fill={c1} />
+            <rect x="94" y="360" width="236" height="12" rx="6" fill={medio} />
+            <rect x="94" y="388" width="328" height="8" rx="4" fill={linea} />
+            <rect x="94" y="410" width="284" height="8" rx="4" fill={linea} />
+            <rect x="498" y="128" width="208" height="316" rx="14" fill={suave} />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <g>
+                <rect
+                  x="516"
+                  y={150 + i * 58}
+                  width="172"
+                  height="46"
+                  rx="10"
+                  fill="#ffffff"
+                  stroke={linea}
+                />
+                <circle cx="540" cy={173 + i * 58} r="8" fill={i < 2 ? c1 : linea} />
+                <rect x="558" y={168 + i * 58} width={108 - i * 10} height="8" rx="4" fill={medio} />
+              </g>
+            ))}
+          </g>
+        )
+      }
+    </g>
+  </svg>
+</div>
+
+<style>
+  .mock {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-warm);
+  }
+
+  .mock svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.9s var(--ease);
+  }
+
+  :global(.scard:hover) .mock svg {
+    transform: scale(1.04);
+  }
+</style>

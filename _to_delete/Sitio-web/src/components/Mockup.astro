@@ -1,0 +1,318 @@
+---
+/* Portada generada con SVG: dibuja una maqueta de interfaz según el tipo de
+   proyecto. No usa imágenes externas, así que siempre carga instantáneo.
+   👉 Si más adelante tenés capturas reales, reemplazá este componente por
+      <img src="/proyectos/mi-captura.webp" alt="..."> (ver CONTENIDO.md). */
+
+interface Props {
+  tipo: 'dashboard' | 'kanban' | 'tienda' | 'mapa' | 'agenda' | 'cursos';
+  colores: [string, string];
+  id: string;
+  alt: string;
+}
+
+const { tipo, colores, id, alt } = Astro.props;
+const [c1, c2] = colores;
+const gid = `g-${id}`;
+const sid = `s-${id}`;
+---
+
+<div class="mock" role="img" aria-label={alt}>
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id={gid} x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color={c1}></stop>
+        <stop offset="1" stop-color={c2}></stop>
+      </linearGradient>
+      <linearGradient id={sid} x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#12121c"></stop>
+        <stop offset="1" stop-color="#0a0a12"></stop>
+      </linearGradient>
+    </defs>
+
+    <!-- fondo -->
+    <rect width="800" height="500" fill={`url(#${gid})`} opacity="0.9"></rect>
+    <rect width="800" height="500" fill="#06060a" opacity="0.55"></rect>
+
+    <!-- ventana -->
+    <g class="mock__win">
+      <rect
+        x="70"
+        y="66"
+        width="660"
+        height="400"
+        rx="16"
+        fill={`url(#${sid})`}
+        stroke="rgba(255,255,255,0.14)"></rect>
+      <rect x="70" y="66" width="660" height="38" rx="16" fill="rgba(255,255,255,0.05)"></rect>
+      <rect x="70" y="94" width="660" height="10" fill="rgba(255,255,255,0.05)"></rect>
+      <circle cx="94" cy="85" r="5" fill="#ff5f57"></circle>
+      <circle cx="112" cy="85" r="5" fill="#febc2e"></circle>
+      <circle cx="130" cy="85" r="5" fill="#28c840"></circle>
+      <rect x="300" y="78" width="200" height="14" rx="7" fill="rgba(255,255,255,0.07)"></rect>
+
+      {
+        tipo === 'dashboard' && (
+          <g>
+            <rect x="92" y="126" width="120" height="318" rx="10" fill="rgba(255,255,255,0.04)" />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <rect
+                x="106"
+                y={148 + i * 30}
+                width={i === 0 ? 84 : 66}
+                height="9"
+                rx="4.5"
+                fill={i === 0 ? c1 : 'rgba(255,255,255,0.16)'}
+              />
+            ))}
+            {[0, 1, 2].map((i) => (
+              <g>
+                <rect
+                  x={232 + i * 160}
+                  y="126"
+                  width="140"
+                  height="82"
+                  rx="10"
+                  fill="rgba(255,255,255,0.05)"
+                />
+                <rect
+                  x={248 + i * 160}
+                  y="146"
+                  width="52"
+                  height="8"
+                  rx="4"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect x={248 + i * 160} y="166" width="74" height="18" rx="5" fill={i === 1 ? c2 : c1} opacity={i === 1 ? 0.95 : 0.8} />
+              </g>
+            ))}
+            <rect x="232" y="226" width="300" height="218" rx="10" fill="rgba(255,255,255,0.045)" />
+            {[70, 120, 92, 148, 108, 170, 132].map((h, i) => (
+              <rect
+                x={256 + i * 38}
+                y={420 - h}
+                width="20"
+                height={h}
+                rx="5"
+                fill={i % 2 ? c2 : c1}
+                opacity={0.45 + i * 0.07}
+              />
+            ))}
+            <rect x="552" y="226" width="160" height="218" rx="10" fill="rgba(255,255,255,0.045)" />
+            <circle cx="632" cy="310" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" />
+            <circle
+              cx="632"
+              cy="310"
+              r="46"
+              fill="none"
+              stroke={c2}
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-dasharray="215 289"
+              transform="rotate(-90 632 310)"
+            />
+            {[0, 1, 2].map((i) => (
+              <rect x="574" y={382 + i * 20} width={110 - i * 24} height="8" rx="4" fill="rgba(255,255,255,0.14)" />
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'kanban' && (
+          <g>
+            {[0, 1, 2].map((col) => (
+              <g>
+                <rect
+                  x={100 + col * 208}
+                  y="126"
+                  width="192"
+                  height="318"
+                  rx="12"
+                  fill="rgba(255,255,255,0.04)"
+                />
+                <rect x={118 + col * 208} y="146" width="70" height="9" rx="4.5" fill={col === 1 ? c2 : c1} opacity="0.9" />
+                {[0, 1, 2].slice(0, 3 - col).map((row) => (
+                  <g>
+                    <rect
+                      x={116 + col * 208}
+                      y={176 + row * 88}
+                      width="160"
+                      height="72"
+                      rx="9"
+                      fill="rgba(255,255,255,0.06)"
+                    />
+                    <rect x={132 + col * 208} y={194 + row * 88} width="112" height="8" rx="4" fill="rgba(255,255,255,0.25)" />
+                    <rect x={132 + col * 208} y={210 + row * 88} width="74" height="7" rx="3.5" fill="rgba(255,255,255,0.13)" />
+                    <rect x={132 + col * 208} y={228 + row * 88} width="42" height="10" rx="5" fill={row % 2 ? c1 : c2} opacity="0.75" />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'tienda' && (
+          <g>
+            <rect x="92" y="126" width="616" height="46" rx="10" fill="rgba(255,255,255,0.05)" />
+            <rect x="112" y="142" width="88" height="14" rx="7" fill={c1} opacity="0.9" />
+            <rect x="230" y="145" width="54" height="8" rx="4" fill="rgba(255,255,255,0.18)" />
+            <rect x="300" y="145" width="54" height="8" rx="4" fill="rgba(255,255,255,0.18)" />
+            <rect x="628" y="140" width="60" height="18" rx="9" fill={c2} opacity="0.85" />
+            {[0, 1, 2, 3, 4, 5].map((i) => {
+              const x = 92 + (i % 3) * 208;
+              const y = 192 + Math.floor(i / 3) * 132;
+              return (
+                <g>
+                  <rect x={x} y={y} width="192" height="118" rx="12" fill="rgba(255,255,255,0.05)" />
+                  <rect x={x + 14} y={y + 14} width="72" height="72" rx="9" fill={i % 2 ? c2 : c1} opacity="0.55" />
+                  <rect x={x + 100} y={y + 22} width="72" height="9" rx="4.5" fill="rgba(255,255,255,0.24)" />
+                  <rect x={x + 100} y={y + 40} width="46" height="7" rx="3.5" fill="rgba(255,255,255,0.14)" />
+                  <rect x={x + 100} y={y + 62} width="56" height="16" rx="8" fill={c2} opacity="0.8" />
+                  <rect x={x + 14} y={y + 96} width="164" height="8" rx="4" fill="rgba(255,255,255,0.09)" />
+                </g>
+              );
+            })}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'mapa' && (
+          <g>
+            <rect x="92" y="126" width="420" height="318" rx="12" fill="rgba(255,255,255,0.04)" />
+            <path
+              d="M120 400 C 190 380, 200 300, 268 288 S 380 300, 400 232 S 452 180, 486 168"
+              fill="none"
+              stroke={c2}
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="10 9"
+            />
+            <path
+              d="M132 176 C 210 200, 250 246, 330 244 S 430 340, 490 404"
+              fill="none"
+              stroke="rgba(255,255,255,0.13)"
+              stroke-width="3"
+            />
+            {[
+              [120, 400],
+              [268, 288],
+              [400, 232],
+              [486, 168],
+            ].map(([cx, cy], i) => (
+              <g>
+                <circle cx={cx} cy={cy} r="13" fill={i === 3 ? c1 : c2} opacity="0.22" />
+                <circle cx={cx} cy={cy} r="6" fill={i === 3 ? c1 : c2} />
+              </g>
+            ))}
+            <rect x="532" y="126" width="176" height="318" rx="12" fill="rgba(255,255,255,0.05)" />
+            {[0, 1, 2, 3].map((i) => (
+              <g>
+                <rect x={550} y={148 + i * 76} width="140" height="60" rx="9" fill="rgba(255,255,255,0.055)" />
+                <circle cx={572} cy={172 + i * 76} r="9" fill={i === 0 ? c2 : 'rgba(255,255,255,0.18)'} />
+                <rect x={590} y={166 + i * 76} width="82" height="8" rx="4" fill="rgba(255,255,255,0.22)" />
+                <rect x={590} y={182 + i * 76} width="52" height="7" rx="3.5" fill="rgba(255,255,255,0.12)" />
+              </g>
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'agenda' && (
+          <g>
+            <rect x="92" y="126" width="616" height="318" rx="12" fill="rgba(255,255,255,0.04)" />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect x={118 + i * 98} y="148" width="60" height="9" rx="4.5" fill={i === 2 ? c1 : 'rgba(255,255,255,0.2)'} />
+            ))}
+            <line x1="112" y1="176" x2="688" y2="176" stroke="rgba(255,255,255,0.1)" />
+            {[
+              [0, 0, 2, c1],
+              [1, 1, 1, c2],
+              [2, 0, 3, c2],
+              [3, 2, 2, c1],
+              [4, 1, 2, c1],
+              [5, 3, 1, c2],
+              [1, 3, 2, c1],
+              [4, 4, 1, c2],
+            ].map(([col, row, span, color]) => (
+              <rect
+                x={116 + Number(col) * 98}
+                y={192 + Number(row) * 62}
+                width="80"
+                height={Number(span) * 26}
+                rx="8"
+                fill={String(color)}
+                opacity="0.62"
+              />
+            ))}
+            {[0, 1, 2, 3].map((i) => (
+              <line
+                x1="112"
+                y1={192 + i * 62 + 52}
+                x2="688"
+                y2={192 + i * 62 + 52}
+                stroke="rgba(255,255,255,0.055)"
+              />
+            ))}
+          </g>
+        )
+      }
+
+      {
+        tipo === 'cursos' && (
+          <g>
+            <rect x="92" y="126" width="386" height="216" rx="12" fill="rgba(255,255,255,0.06)" />
+            <circle cx="285" cy="234" r="34" fill={c1} opacity="0.85" />
+            <path d="M275 220 L303 234 L275 248 Z" fill="#0a0a12" />
+            <rect x="112" y="316" width="346" height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x="112" y="316" width="212" height="6" rx="3" fill={c2} />
+            <rect x="92" y="360" width="240" height="10" rx="5" fill="rgba(255,255,255,0.22)" />
+            <rect x="92" y="386" width="330" height="8" rx="4" fill="rgba(255,255,255,0.11)" />
+            <rect x="92" y="408" width="286" height="8" rx="4" fill="rgba(255,255,255,0.11)" />
+            <rect x="498" y="126" width="210" height="318" rx="12" fill="rgba(255,255,255,0.04)" />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <g>
+                <rect x={516} y={148 + i * 58} width="174" height="46" rx="9" fill={i === 1 ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.05)'} />
+                <circle cx={540} cy={171 + i * 58} r="8" fill={i < 2 ? c2 : 'rgba(255,255,255,0.16)'} />
+                <rect x={558} y={166 + i * 58} width={110 - i * 10} height="8" rx="4" fill="rgba(255,255,255,0.2)" />
+              </g>
+            ))}
+          </g>
+        )
+      }
+    </g>
+  </svg>
+</div>
+
+<style>
+  .mock {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0a0a12;
+  }
+
+  .mock svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.9s var(--ease);
+  }
+
+  :global(.pcard:hover) .mock svg,
+  :global(a:hover) > .mock svg {
+    transform: scale(1.045);
+  }
+
+  .mock::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(6, 6, 10, 0.75));
+    pointer-events: none;
+  }
+</style>

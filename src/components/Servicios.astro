@@ -1,0 +1,98 @@
+---
+import { servicios } from '../data/site';
+
+const iconos: Record<string, string> = {
+  web: 'M3 9h18M3 5.5h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-13Zm3 2h.01M8.5 7.5h.01',
+  tienda:
+    'M4 9h16l-1 10.5a1 1 0 0 1-1 .9H6a1 1 0 0 1-1-.9L4 9Zm4 0V6.5a4 4 0 0 1 8 0V9',
+  sistema:
+    'M4 5h16v12H4zM9 21h6M12 17v4M8 9.5h3M8 12.5h6',
+  celular: 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5Zm2.5 15.5h3',
+};
+---
+
+<section class="section" id="servicios">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Qué podemos hacer por vos</p>
+      <h2 class="h1">Cuatro maneras de sacarte trabajo de encima</h2>
+      <p class="lead">
+        No hacemos de todo un poco. Estas son las cuatro cosas que sabemos hacer bien y entregamos
+        funcionando de verdad.
+      </p>
+    </header>
+
+    <ul class="serv-grid">
+      {
+        servicios.map((s, i) => (
+          <li class="serv card" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <span class="serv__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d={iconos[s.icono]} />
+              </svg>
+            </span>
+            <h3 class="h3">{s.titulo}</h3>
+            <p class="serv__desc">{s.descripcion}</p>
+            <ul class="tildes serv__lista">
+              {s.incluye.map((it) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .serv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .serv {
+    display: flex;
+    flex-direction: column;
+    padding: 1.9rem 1.7rem;
+  }
+
+  .serv:hover {
+    transform: translateY(-4px);
+  }
+
+  .serv__icono {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+
+  .serv__icono svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .serv__desc {
+    margin-top: 0.65rem;
+    font-size: 0.97rem;
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  .serv__lista {
+    margin-top: 1.3rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border);
+    gap: 0.6rem;
+  }
+
+  .serv__lista li {
+    font-size: 0.92rem;
+  }
+</style>

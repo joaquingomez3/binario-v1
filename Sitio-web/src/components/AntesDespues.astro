@@ -1,0 +1,135 @@
+---
+import { antesDespues } from '../data/site';
+---
+
+<section class="section band" id="antes-despues">
+  <div class="container">
+    <header class="sec-head sec-head--centro" data-reveal>
+      <p class="eyebrow">Qué cambia en el día a día</p>
+      <h2 class="h1">Cómo se trabaja antes y después</h2>
+      <p class="lead">
+        No se trata de tecnología, se trata del tiempo que te devuelve. Esto es lo que nos cuentan
+        los clientes que ya pasaron por acá.
+      </p>
+    </header>
+
+    <div class="ad">
+      <div class="ad__col ad__col--antes" data-reveal>
+        <h3 class="h3 ad__titulo">
+          <span class="ad__marca ad__marca--antes" aria-hidden="true">✕</span>
+          Como venías trabajando
+        </h3>
+        <ul class="ad__lista">
+          {antesDespues.antes.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
+      <div class="ad__flecha" aria-hidden="true">
+        <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12h34M28 4l8 8-8 8"></path>
+        </svg>
+      </div>
+
+      <div class="ad__col ad__col--despues" data-reveal style="--reveal-delay:120ms">
+        <h3 class="h3 ad__titulo">
+          <span class="ad__marca ad__marca--despues" aria-hidden="true">✓</span>
+          Con tu sistema andando
+        </h3>
+        <ul class="ad__lista">
+          {antesDespues.despues.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ad {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .ad__col {
+    padding: 1.9rem 1.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .ad__col--despues {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+
+  .ad__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .ad__marca {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ad__marca--antes {
+    background: #f3e6e0;
+    color: #a2543c;
+  }
+
+  .ad__marca--despues {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .ad__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .ad__lista li {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ad__lista li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .ad__col--antes .ad__lista li {
+    color: var(--text-muted);
+  }
+
+  .ad__col--despues .ad__lista li {
+    color: var(--text);
+  }
+
+  .ad__flecha {
+    color: var(--accent);
+    width: 40px;
+  }
+
+  @media (max-width: 860px) {
+    .ad {
+      grid-template-columns: 1fr;
+    }
+    .ad__flecha {
+      justify-self: center;
+      transform: rotate(90deg);
+    }
+  }
+</style>

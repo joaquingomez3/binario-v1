@@ -1,0 +1,98 @@
+---
+const techs = [
+  'TypeScript',
+  'Astro',
+  'React',
+  'Node.js',
+  'PostgreSQL',
+  'Prisma',
+  'Tailwind',
+  'Docker',
+  'Stripe',
+  'Mercado Pago',
+  'Supabase',
+  'Cloudflare',
+  'Figma',
+  'Git',
+];
+---
+
+<section class="mq" aria-label="Tecnologías que usamos">
+  <div class="mq__track">
+    {
+      [0, 1].map(() => (
+        <ul class="mq__list" aria-hidden="true">
+          {techs.map((t) => (
+            <li>
+              <span class="mq__dot" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+  <p class="sr-only">Trabajamos con {techs.join(', ')}.</p>
+</section>
+
+<style>
+  .mq {
+    position: relative;
+    padding-block: 1.15rem;
+    border-block: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.015);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .mq__track {
+    display: flex;
+    width: max-content;
+    animation: slide 42s linear infinite;
+  }
+
+  .mq:hover .mq__track {
+    animation-play-state: paused;
+  }
+
+  .mq__list {
+    display: flex;
+    align-items: center;
+    gap: 2.6rem;
+    padding-right: 2.6rem;
+  }
+
+  .mq__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .mq__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mq__track {
+      animation: none;
+    }
+  }
+</style>

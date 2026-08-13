@@ -1,0 +1,334 @@
+---
+import { site, planes } from '../data/site';
+import { proyectos } from '../data/proyectos';
+
+const cuando = [
+  'Lo antes posible',
+  'Este mes',
+  'En dos o tres meses',
+  'Todavía estoy averiguando',
+];
+
+const presupuestos = [
+  'Todavía no lo sé',
+  'Menos de USD 1.000',
+  'Entre USD 1.000 y 2.500',
+  'Entre USD 2.500 y 5.000',
+  'Más de USD 5.000',
+];
+---
+
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="cont card">
+      <aside class="cont__aside">
+        <p class="eyebrow">Hablemos</p>
+        <h2 class="h1 cont__titulo">Contanos qué necesitás</h2>
+        <p class="lead cont__lead">
+          No hace falta que sepas qué tipo de sistema querés ni cómo se llama. Contanos cómo
+          trabajás hoy y qué te gustaría mejorar, que del resto nos ocupamos nosotros.
+        </p>
+
+        <ul class="tildes cont__puntos">
+          <li>Te respondemos dentro de las 24 horas hábiles</li>
+          <li>La primera charla y el presupuesto no se cobran</li>
+          <li>Si no podemos ayudarte, te lo decimos de una</li>
+        </ul>
+
+        <div class="cont__directo">
+          <p class="cont__directo-label">O escribinos directo</p>
+          <a
+            class="cont__directo-link"
+            href={`https://wa.me/${site.whatsapp}`}
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="cont__ico" aria-hidden="true">💬</span>
+            WhatsApp {site.telefono}
+          </a>
+          <a class="cont__directo-link" href={`mailto:${site.email}`}>
+            <span class="cont__ico" aria-hidden="true">✉</span>
+            {site.email}
+          </a>
+        </div>
+
+        <p class="badge-live cont__badge">
+          <span class="badge-live__dot"></span>
+          {site.disponibilidad}
+        </p>
+      </aside>
+
+      <form
+        class="form"
+        data-form
+        action={site.formEndpoint}
+        method="POST"
+        data-email={site.email}
+        novalidate
+      >
+        <div class="form__row">
+          <div class="field">
+            <label for="nombre">¿Cómo te llamás? *</label>
+            <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label for="negocio">¿Cómo se llama tu negocio?</label>
+            <input id="negocio" name="negocio" type="text" autocomplete="organization" placeholder="Opcional" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="email">Tu email *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="para@escribirte.com" />
+          </div>
+          <div class="field">
+            <label for="telefono">Tu WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Por si es más cómodo" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sistema">¿Qué te interesa?</label>
+          <select id="sistema" name="sistema">
+            <option value="no-se">Todavía no sé, quiero que me asesoren</option>
+            <option value="nuevo">Algo hecho a medida, desde cero</option>
+            <optgroup label="Uno de los sistemas que vi">
+              {proyectos.map((p) => <option value={p.slug}>{p.nombre} — {p.tagline}</option>)}
+            </optgroup>
+            <optgroup label="Uno de los planes">
+              {planes.map((pl) => <option value={`plan-${pl.nombre}`}>Plan {pl.nombre} — {pl.para}</option>)}
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="cuando">¿Para cuándo lo necesitás?</label>
+            <select id="cuando" name="cuando">
+              {cuando.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="presupuesto">¿Tenés un presupuesto pensado?</label>
+            <select id="presupuesto" name="presupuesto">
+              {presupuestos.map((p) => <option value={p}>{p}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Contanos un poco más *</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            required
+            placeholder="Por ejemplo: tengo una peluquería, doy los turnos por teléfono y se me superponen. Me gustaría que la gente reserve sola."
+          ></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">No completar</label>
+          <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form__pie">
+          <button class="btn btn--primary btn--lg" type="submit" data-form-submit>
+            Enviar consulta
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="form__legal">
+            Te escribimos solo para responderte esto. No compartimos tus datos con nadie ni te
+            mandamos publicidad.
+          </p>
+        </div>
+
+        <p class="form__estado" data-form-estado role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cont {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: linear-gradient(160deg, #fff, var(--bg-warm));
+  }
+
+  .cont__lead {
+    margin-top: 1rem;
+    font-size: 1.02rem;
+  }
+
+  .cont__puntos {
+    margin-top: 1.6rem;
+  }
+
+  .cont__directo {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cont__directo-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .cont__directo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    font-size: 1rem;
+    color: var(--text-soft);
+    transition: color 0.3s var(--ease);
+  }
+
+  .cont__directo-link:hover {
+    color: var(--accent);
+  }
+
+  .cont__ico {
+    font-size: 0.95rem;
+  }
+
+  .cont__badge {
+    margin-top: 1.6rem;
+  }
+
+  /* --- Formulario --- */
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.05rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.8em 1em;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--text);
+    font-size: 1rem;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+
+  .field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%236a5f55' stroke-width='2'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #a2988d;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200, 70, 31, 0.15);
+  }
+
+  .field input:user-invalid,
+  .field textarea:user-invalid {
+    border-color: #c0563a;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .form__pie {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+    margin-top: 0.35rem;
+  }
+
+  .form__legal {
+    flex: 1;
+    min-width: 210px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .form__estado:not(:empty) {
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .form__estado--ok {
+    color: #14543f;
+    border-color: rgba(31, 122, 92, 0.35) !important;
+    background: var(--ok-soft);
+  }
+
+  .form__estado--error {
+    color: #8c3418;
+    border-color: rgba(200, 70, 31, 0.3) !important;
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 940px) {
+    .cont {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .form__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,281 @@
+---
+import { site, stats } from '../data/site';
+import Mockup from './Mockup.astro';
+---
+
+<section class="hero" id="inicio">
+  <div class="container hero__inner">
+    <div class="hero__texto">
+      <p class="badge-live" data-reveal>
+        <span class="badge-live__dot"></span>
+        {site.disponibilidad}
+      </p>
+
+      <h1 class="h-display hero__titulo" data-reveal style="--reveal-delay:70ms">
+        Hacemos la página, la tienda o el <span class="subrayado">sistema</span> que tu negocio
+        necesita.
+      </h1>
+
+      <p class="lead hero__lead" data-reveal style="--reveal-delay:140ms">
+        Somos dos programadores. Vos nos contás cómo trabajás hoy y qué te gustaría mejorar;
+        nosotros lo construimos, te lo entregamos funcionando y te enseñamos a usarlo. Sin
+        palabras raras y con el precio cerrado antes de empezar.
+      </p>
+
+      <div class="hero__cta" data-reveal style="--reveal-delay:210ms">
+        <a class="btn btn--primary btn--lg" href="#sistemas">
+          Ver qué podemos hacer
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          class="btn btn--linea btn--lg"
+          href={`https://wa.me/${site.whatsapp}`}
+          target="_blank"
+          rel="noopener"
+        >
+          Escribinos por WhatsApp
+        </a>
+      </div>
+
+      <ul class="hero__garantias" data-reveal style="--reveal-delay:280ms">
+        <li>Presupuesto sin cargo</li>
+        <li>Precio cerrado por escrito</li>
+        <li>Te respondemos en 24 horas</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" data-reveal style="--reveal-delay:180ms">
+      <div class="hero__pantalla">
+        <Mockup
+          tipo="tienda"
+          colores={['#f0a35e', '#c8461f']}
+          id="hero"
+          alt="Ejemplo de una tienda online hecha por nosotros"
+        />
+      </div>
+
+      <div class="aviso aviso--1" aria-hidden="true">
+        <span class="aviso__icono aviso__icono--venta">$</span>
+        <span>
+          <strong>Nuevo pedido pagado</strong>
+          <em>hace 2 minutos</em>
+        </span>
+      </div>
+
+      <div class="aviso aviso--2" aria-hidden="true">
+        <span class="aviso__icono aviso__icono--turno">✓</span>
+        <span>
+          <strong>Turno confirmado</strong>
+          <em>mañana 10:30</em>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Números -->
+<div class="band">
+  <div class="container">
+    <ul class="stats" data-reveal>
+      {
+        stats.map((s) => (
+          <li class="stats__item">
+            <span class="stats__val">
+              <span data-count={s.valor}>{s.valor}</span>
+              {s.sufijo}
+            </span>
+            <span class="stats__label">{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .hero {
+    padding-top: clamp(7rem, 12vw, 9.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__titulo {
+    margin-top: 1.3rem;
+  }
+
+  .hero__lead {
+    margin-top: 1.5rem;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.1rem;
+  }
+
+  .hero__garantias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin-top: 1.6rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .hero__garantias li {
+    position: relative;
+    padding-left: 1.35rem;
+  }
+
+  .hero__garantias li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  /* --- Visual --- */
+  .hero__visual {
+    position: relative;
+  }
+
+  .hero__pantalla {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-1.1deg);
+    transition: transform 0.7s var(--ease);
+  }
+
+  .hero__pantalla:hover {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .aviso {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 1rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    font-size: 0.86rem;
+    line-height: 1.3;
+    animation: flotar 5s var(--ease) infinite alternate;
+  }
+
+  .aviso strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .aviso em {
+    font-style: normal;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .aviso__icono {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .aviso__icono--venta {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .aviso__icono--turno {
+    background: var(--deep-soft);
+    color: var(--deep);
+  }
+
+  .aviso--1 {
+    left: -1.5rem;
+    bottom: 12%;
+  }
+
+  .aviso--2 {
+    right: -1rem;
+    top: 8%;
+    animation-delay: -2.5s;
+  }
+
+  @keyframes flotar {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-9px);
+    }
+  }
+
+  /* --- Números --- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem 2rem;
+    padding-block: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .stats__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stats__val {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .stats__label {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    max-width: 22ch;
+  }
+
+  @media (max-width: 940px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+    .hero__visual {
+      max-width: 560px;
+    }
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .aviso--1 {
+      left: 0;
+      bottom: -1rem;
+    }
+    .aviso--2 {
+      right: 0;
+      top: -1rem;
+    }
+  }
+</style>

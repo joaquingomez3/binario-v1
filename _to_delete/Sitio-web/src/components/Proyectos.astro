@@ -1,0 +1,86 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { proyectos, categorias } from '../data/proyectos';
+---
+
+<section class="section" id="proyectos">
+  <div class="container">
+    <header class="sec-head proy__head" data-reveal>
+      <div>
+        <p class="eyebrow">Trabajos realizados</p>
+        <h2 class="h1">
+          Proyectos que hoy están <span class="text-grad">en producción</span>
+        </h2>
+        <p class="lead">
+          Cada uno resolvió un problema concreto de un negocio real. Entrá a ver el detalle y, si
+          alguno se parece a lo que necesitás, lo adaptamos a tu caso: sale menos y se entrega más
+          rápido que empezar de cero.
+        </p>
+      </div>
+    </header>
+
+    <div class="filtros" data-reveal role="group" aria-label="Filtrar proyectos por categoría">
+      {
+        categorias.map((c) => (
+          <button
+            class:list={['filtro', { 'is-active': c === 'Todos' }]}
+            data-filtro={c}
+            aria-pressed={c === 'Todos' ? 'true' : 'false'}
+            type="button"
+          >
+            {c}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="proy-grid">
+      {proyectos.map((p, i) => <ProjectCard proyecto={p} delay={(i % 3) * 90} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.9rem;
+  }
+
+  .filtro {
+    padding: 0.5em 1.15em;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.865rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+  }
+
+  .filtro:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .filtro.is-active {
+    background: var(--grad);
+    color: var(--accent-ink);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .proy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1.35rem;
+  }
+
+  @media (max-width: 720px) {
+    .proy-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

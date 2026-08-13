@@ -1,0 +1,56 @@
+---
+import { rubros } from '../data/site';
+---
+
+<section class="rubros" aria-label="Rubros con los que trabajamos">
+  <div class="container rubros__inner">
+    <p class="rubros__label">Ya trabajamos con</p>
+    <ul class="rubros__lista">
+      {rubros.map((r) => <li>{r}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rubros {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rubros__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    flex-wrap: wrap;
+  }
+
+  .rubros__label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .rubros__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .rubros__lista li {
+    padding: 0.4em 0.95em;
+    border-radius: 999px;
+    background: var(--bg-warm);
+    border: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 640px) {
+    .rubros__lista li {
+      font-size: 0.86rem;
+    }
+  }
+</style>

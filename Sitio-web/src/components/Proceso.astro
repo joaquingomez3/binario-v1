@@ -1,0 +1,127 @@
+---
+import { proceso } from '../data/site';
+---
+
+<section class="section" id="proceso">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2 class="h1">Cuatro pasos, y en cada uno sabés qué pasa</h2>
+      <p class="lead">
+        Nunca vas a tener que preguntar "¿cómo viene?". Te lo contamos antes de que lo preguntes.
+      </p>
+    </header>
+
+    <ol class="proc">
+      {
+        proceso.map((p, i) => (
+          <li class="proc__item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <div class="proc__cabeza">
+              <span class="proc__num">{p.paso}</span>
+              <span class="proc__tiempo">{p.tiempo}</span>
+            </div>
+            <h3 class="h3 proc__titulo">{p.titulo}</h3>
+            <p class="proc__texto">{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proc {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .proc__item {
+    position: relative;
+    padding: 1.75rem 1.5rem 1.6rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+
+  .proc__item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  /* línea que une los pasos */
+  .proc__item::after {
+    content: '';
+    position: absolute;
+    top: 3.05rem;
+    right: -1.5rem;
+    width: 1.5rem;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--border-strong) 0 6px,
+      transparent 6px 11px
+    );
+  }
+
+  .proc__item:last-child::after {
+    display: none;
+  }
+
+  .proc__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .proc__num {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .proc__tiempo {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--ok);
+    background: var(--ok-soft);
+    padding: 0.28em 0.75em;
+    border-radius: 999px;
+  }
+
+  .proc__titulo {
+    margin-top: 1.15rem;
+  }
+
+  .proc__texto {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  @media (max-width: 900px) {
+    .proc {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .proc__item::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .proc {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

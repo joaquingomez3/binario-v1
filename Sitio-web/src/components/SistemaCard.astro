@@ -1,0 +1,166 @@
+---
+import Mockup from './Mockup.astro';
+import type { Proyecto } from '../data/proyectos';
+
+interface Props {
+  proyecto: Proyecto;
+  delay?: number;
+}
+
+const { proyecto: p, delay = 0 } = Astro.props;
+---
+
+<article
+  class="scard card"
+  data-categoria={p.categoria}
+  data-reveal
+  style={`--reveal-delay:${delay}ms`}
+>
+  <a class="scard__media" href={`/sistemas/${p.slug}/`} tabindex="-1" aria-hidden="true">
+    <Mockup tipo={p.mockup} colores={p.colores} id={p.slug} alt={`Pantalla de ${p.nombre}`} />
+    <span class="scard__cat">{p.categoria}</span>
+  </a>
+
+  <div class="scard__cuerpo">
+    <h3 class="h3">
+      <a href={`/sistemas/${p.slug}/`} class="scard__link">{p.nombre}</a>
+    </h3>
+    <p class="scard__tagline">{p.tagline}</p>
+    <p class="scard__para">{p.paraQuien}</p>
+    <p class="scard__resumen">{p.resumen}</p>
+
+    <ul class="tildes scard__incluye">
+      {p.incluye.slice(0, 3).map((i) => <li>{i}</li>)}
+    </ul>
+
+    <div class="scard__pie">
+      <div class="scard__precio">
+        <span class="muted">Desde</span>
+        <strong class="precio">{p.precioDesde}</strong>
+        <span class="muted">{p.plazo}</span>
+      </div>
+      <div class="scard__botones">
+        <a class="btn btn--linea btn--sm" href={`/sistemas/${p.slug}/`}>Ver cómo funciona</a>
+        <a class="btn btn--primary btn--sm" href={`/?sistema=${p.slug}#contacto`}>Lo quiero</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .scard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .scard.is-hidden {
+    display: none;
+  }
+
+  .scard:hover {
+    transform: translateY(-5px);
+  }
+
+  .scard__media {
+    position: relative;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .scard__cat {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 0.35em 0.85em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border);
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+
+  .scard__cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5rem 1.5rem 1.4rem;
+  }
+
+  .scard__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .scard__tagline {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.45;
+  }
+
+  .scard__para {
+    margin-top: 0.5rem;
+    font-size: 0.87rem;
+    color: var(--text-muted);
+  }
+
+  .scard__resumen {
+    margin-top: 0.85rem;
+    font-size: 0.97rem;
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  .scard__incluye {
+    margin-top: 1.1rem;
+    gap: 0.5rem;
+  }
+
+  .scard__incluye li {
+    font-size: 0.93rem;
+  }
+
+  .scard__pie {
+    margin-top: auto;
+    padding-top: 1.4rem;
+  }
+
+  .scard__precio {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .scard__precio .muted {
+    font-size: 0.85rem;
+  }
+
+  .scard__precio strong {
+    font-size: 1.4rem;
+  }
+
+  .scard__botones {
+    display: flex;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .scard__botones .btn {
+    flex: 1;
+  }
+
+  @media (max-width: 420px) {
+    .scard__botones {
+      flex-direction: column;
+    }
+  }
+</style>

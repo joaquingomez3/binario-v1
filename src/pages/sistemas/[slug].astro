@@ -1,0 +1,640 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Mockup from '../../components/Mockup.astro';
+import SistemaCard from '../../components/SistemaCard.astro';
+import { proyectos } from '../../data/proyectos';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return proyectos.map((p) => ({
+    params: { slug: p.slug },
+    props: { proyecto: p },
+  }));
+}
+
+const { proyecto: p } = Astro.props;
+const otros = proyectos.filter((o) => o.slug !== p.slug).slice(0, 3);
+const loQuiero = `/?sistema=${p.slug}#contacto`;
+
+const adaptacion = [
+  {
+    titulo: 'Con tu marca',
+    texto: 'Tu logo, tus colores y tu nombre en todas las pantallas. Nadie va a saber que la base ya existía.',
+  },
+  {
+    titulo: 'Con tus reglas',
+    texto: 'Cambiamos lo que haga falta para que funcione como trabaja tu negocio, no al revés.',
+  },
+  {
+    titulo: 'Con tus datos',
+    texto: 'Pasamos tus productos, clientes o turnos desde el Excel o la planilla que uses hoy.',
+  },
+];
+---
+
+<Layout
+  title={`${p.nombre} — ${p.tagline} | ${site.nombreCompleto}`}
+  description={p.resumen}
+  activo="sistemas"
+>
+  <article class="sis">
+    <!-- Encabezado -->
+    <header class="sis__hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Dónde estás">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <a href="/#sistemas">Sistemas</a>
+          <span aria-hidden="true">›</span>
+          <span class="crumbs__actual">{p.nombre}</span>
+        </nav>
+
+        <div class="sis__head">
+          <div>
+            <p class="sis__cat">{p.categoria}</p>
+            <h1 class="h-display sis__titulo">{p.nombre}</h1>
+            <p class="sis__tagline">{p.tagline}</p>
+            <p class="sis__para">{p.paraQuien}</p>
+            <p class="lead sis__resumen">{p.resumen}</p>
+
+            <div class="sis__cta">
+              <a class="btn btn--primary btn--lg" href={loQuiero}>
+                Lo quiero para mi negocio
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              <a
+                class="btn btn--linea btn--lg"
+                href={`https://wa.me/${site.whatsapp}`}
+                target="_blank"
+                rel="noopener">Preguntar por WhatsApp</a
+              >
+            </div>
+          </div>
+
+          <aside class="ficha card">
+            <p class="ficha__label">Precio desde</p>
+            <p class="ficha__precio precio">{p.precioDesde}</p>
+            <p class="ficha__plazo">{p.plazo}</p>
+
+            <ul class="tildes ficha__incluye">
+              {p.incluye.slice(0, 4).map((i) => <li>{i}</li>)}
+            </ul>
+
+            <a class="btn btn--primary btn--block" href={loQuiero}>Pedir presupuesto</a>
+            <p class="ficha__nota">
+              El precio final depende de lo que necesites. Te lo damos cerrado y por escrito después
+              de una charla de 30 minutos, sin cargo.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pantalla -->
+    <div class="container">
+      <div class="sis__media" data-reveal>
+        <Mockup tipo={p.mockup} colores={p.colores} id={`d-${p.slug}`} alt={`Pantallas de ${p.nombre}`} />
+      </div>
+    </div>
+
+    <!-- Problema y solución -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="ps">
+          <div class="ps__col" data-reveal>
+            <h2 class="h3 ps__titulo">
+              <span class="ps__marca ps__marca--antes" aria-hidden="true">✕</span>
+              Cómo estaba antes
+            </h2>
+            <p>{p.problema}</p>
+          </div>
+          <div class="ps__col ps__col--sol" data-reveal style="--reveal-delay:100ms">
+            <h2 class="h3 ps__titulo">
+              <span class="ps__marca ps__marca--despues" aria-hidden="true">✓</span>
+              Cómo quedó
+            </h2>
+            <p>{p.solucion}</p>
+          </div>
+        </div>
+
+        <div class="sis__texto">
+          {p.descripcion.map((par, i) => <p data-reveal style={`--reveal-delay:${i * 60}ms`}>{par}</p>)}
+        </div>
+
+        {
+          p.frase && (
+            <blockquote class="frase" data-reveal>
+              <p>“{p.frase.texto}”</p>
+              <footer>— {p.frase.autor}</footer>
+            </blockquote>
+          )
+        }
+
+        <ul class="res" data-reveal>
+          {
+            p.resultados.map((r) => (
+              <li class="res__item">
+                <span class="res__val" data-count={r.valor}>
+                  {r.valor}
+                </span>
+                <span class="res__label">{r.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Qué incluye -->
+    <section class="section section--tight band">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Qué incluye</p>
+          <h2 class="h1">Todo lo que hace, explicado sin vueltas</h2>
+        </header>
+
+        <ul class="feats">
+          {
+            p.features.map((f, i) => (
+              <li class="feat card" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+                <h3 class="h3">{f.titulo}</h3>
+                <p>{f.texto}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Cómo se adapta -->
+    <section class="section section--tight">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Y para tu negocio</p>
+          <h2 class="h1">No te vendemos esto tal cual: lo adaptamos</h2>
+          <p class="lead">
+            Partimos de una base que ya está hecha y probada, y la ajustamos a vos. Por eso sale
+            menos y lo tenés funcionando mucho antes que si empezáramos de cero.
+          </p>
+        </header>
+
+        <ul class="adapta">
+          {
+            adaptacion.map((a, i) => (
+              <li class="adapta__item" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+                <span class="adapta__num">{i + 1}</span>
+                <h3 class="h3">{a.titulo}</h3>
+                <p>{a.texto}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Llamado -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <div>
+            <h2 class="h1">¿Te sirve algo así?</h2>
+            <p class="lead">
+              Escribinos y te contamos en concreto cómo quedaría en tu caso, cuánto saldría y en
+              cuánto tiempo lo tendrías andando. Sin compromiso y sin tecnicismos.
+            </p>
+          </div>
+          <div class="cta__botones">
+            <a class="btn btn--primary btn--lg" href={loQuiero}>
+              Lo quiero para mi negocio
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a
+              class="btn btn--claro btn--lg"
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener">Escribir por WhatsApp</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalles técnicos (para quien los quiera) -->
+    <section class="section--tight">
+      <div class="container">
+        <details class="tec" data-reveal>
+          <summary>Detalles técnicos (por si te interesa o se lo querés mostrar a alguien)</summary>
+          <div class="tec__cuerpo">
+            <p>
+              Está hecho con {p.tecnico.join(', ')}. Es tecnología estándar y actual: cualquier
+              programador puede continuarlo si algún día no estamos nosotros. El código y los
+              accesos quedan a tu nombre desde el primer día.
+            </p>
+            <ul class="chip-row">
+              {p.tecnico.map((t) => <li class="chip">{t}</li>)}
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Otros sistemas -->
+    <section class="section section--tight">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Seguir mirando</p>
+          <h2 class="h2">Otros sistemas que hicimos</h2>
+        </header>
+        <div class="otros-grid">
+          {otros.map((o, i) => <SistemaCard proyecto={o} delay={i * 80} />)}
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .sis__hero {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .crumbs a:hover {
+    color: var(--accent);
+  }
+
+  .crumbs__actual {
+    color: var(--text-soft);
+  }
+
+  .sis__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.72fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .sis__cat {
+    display: inline-block;
+    padding: 0.35em 0.9em;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .sis__titulo {
+    margin-top: 1rem;
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+  }
+
+  .sis__tagline {
+    margin-top: 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+
+  .sis__para {
+    margin-top: 0.8rem;
+    font-size: 0.97rem;
+    color: var(--text-muted);
+  }
+
+  .sis__resumen {
+    margin-top: 1.2rem;
+  }
+
+  .sis__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  /* Ficha lateral */
+  .ficha {
+    padding: 1.75rem;
+    position: sticky;
+    top: 100px;
+  }
+
+  .ficha__label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .ficha__precio {
+    font-size: 2.1rem;
+    margin-top: 0.2rem;
+    color: var(--accent);
+  }
+
+  .ficha__plazo {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .ficha__incluye {
+    margin-block: 1.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    gap: 0.55rem;
+  }
+
+  .ficha__incluye li {
+    font-size: 0.92rem;
+  }
+
+  .ficha__nota {
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Pantalla */
+  .sis__media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Problema / solución */
+  .ps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .ps__col {
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .ps__col--sol {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+
+  .ps__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .ps__marca {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ps__marca--antes {
+    background: #f3e6e0;
+    color: #a2543c;
+  }
+
+  .ps__marca--despues {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .ps__col p:not(.ps__titulo) {
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+  }
+
+  .sis__texto {
+    max-width: 66ch;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    font-size: 1.05rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+  }
+
+  /* Frase del cliente */
+  .frase {
+    max-width: 60ch;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--accent);
+  }
+
+  .frase p {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .frase footer {
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Resultados */
+  .res {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .res__item {
+    padding: 1.6rem 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .res__val {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .res__label {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Funcionalidades */
+  .feats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feat {
+    padding: 1.6rem 1.5rem;
+  }
+
+  .feat:hover {
+    transform: translateY(-4px);
+  }
+
+  .feat p {
+    margin-top: 0.55rem;
+    font-size: 0.96rem;
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  /* Cómo se adapta */
+  .adapta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .adapta__item {
+    padding-top: 1.3rem;
+    border-top: 3px solid var(--accent-soft);
+  }
+
+  .adapta__num {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-family: var(--font-display);
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+
+  .adapta__item p {
+    margin-top: 0.5rem;
+    font-size: 0.97rem;
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  /* Llamado */
+  .cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(2rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    background: var(--deep);
+    color: #f4f0ea;
+  }
+
+  .cta .lead {
+    margin-top: 1rem;
+    color: #c3d2da;
+  }
+
+  .cta__botones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  /* Detalles técnicos */
+  .tec {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1.1rem 1.4rem;
+  }
+
+  .tec summary {
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .tec summary:hover {
+    color: var(--accent);
+  }
+
+  .tec__cuerpo {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .tec__cuerpo p {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    max-width: 70ch;
+  }
+
+  .otros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 980px) {
+    .sis__head {
+      grid-template-columns: 1fr;
+    }
+    .ficha {
+      position: static;
+    }
+    .cta {
+      grid-template-columns: 1fr;
+    }
+    .adapta {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .ps {
+      grid-template-columns: 1fr;
+    }
+    .res {
+      grid-template-columns: 1fr;
+    }
+    .otros-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
